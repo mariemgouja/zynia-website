@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zynia - Connexion</title>
+  <link rel="stylesheet" href="style2.css">
+    <link rel="stylesheet" href="connexion.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="left-side">
+            <div class="social-media">
+                <a href="https://www.facebook.com/Zynia.Botanicals/mentions/"><img src="image/facebook.png" alt="Facebook"></a>
+                <a href="https://www.instagram.com/zynia.botanicals/"><img src="image/instagram.png" alt="Instagram"></a>
+              
+            </div>
+        </div>
+        <div class="logo">Zynia <span>Botanical Cosmetics</span></div>
+        <div class="right-side">
+            <a href="connexion.html" class="connexion active">
+                <img src="image/user.png" alt="User" class="user-icon">
+                <span>Connexion</span>
+            </a>
+         <button class="panier"><a href="pann.html">panier</a> <span class="badge">0</span></button>
+        </div>
+    </header>
+
+    <!-- NAVBAR CATEGORIES -->
+    <nav class="navbar2">
+        <a href="index.html" class="cat">TOUS LES PRODUITS</a>
+        <a href="visage.html" class="cat">VISAGE</a>
+        <a href="corps.html" class="cat">CORPS</a>
+        <a href="cheveux.html" class="cat">CHEVEUX</a>
+        <a href="solaire.html" class="cat">SOLAIRE</a>
+    </nav>
+
+    <!-- SECTION CONNEXION -->
+    <div class="connexion-container">
+        <div class="connexion-wrapper">
+            <!-- Formulaire de Connexion -->
+            <div class="form-container active" id="login-form">
+                <div class="form-header">
+                    <h2><i class="fas fa-sign-in-alt"></i> Connexion</h2>
+                    <p>Connectez-vous à votre compte Zynia</p>
+                </div>
+                
+                <form id="loginForm">
+                    <div class="input-group">
+                        <label for="email"><i class="fas fa-envelope"></i> Adresse Email</label>
+                        <input type="email" id="email" name="email" placeholder="votre@email.com" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="password"><i class="fas fa-lock"></i> Mot de passe</label>
+                        <div class="password-input">
+                            <input type="password" id="password" name="password" placeholder="Votre mot de passe" required>
+                            <button type="button" class="toggle-password" id="togglePassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="remember-forgot">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="remember">
+                            <span>Se souvenir de moi</span>
+                        </label>
+                        <a href="#" class="forgot-link">Mot de passe oublié ?</a>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-sign-in-alt"></i> Se Connecter
+                    </button>
+                    
+                    <div class="divider">
+                        <span>Ou</span>
+                    </div>
+                    
+                    <button type="button" class="btn-social">
+                        <i class="fab fa-google"></i> Continuer avec Google
+                    </button>
+                    
+                    <button type="button" class="btn-social">
+                        <i class="fab fa-facebook-f"></i> Continuer avec Facebook
+                    </button>
+                    
+                    <div class="form-footer">
+                        <p>Pas encore de compte ? <a href="#" class="switch-form" data-target="register">S'inscrire</a></p>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Formulaire d'Inscription -->
+            <div class="form-container" id="register-form">
+                <div class="form-header">
+                    <h2><i class="fas fa-user-plus"></i> Créer un compte</h2>
+                    <p>Rejoignez la communauté Zynia</p>
+                </div>
+                
+                <form id="registerForm">
+                    <div class="input-group">
+                        <label for="name"><i class="fas fa-user"></i> Nom complet</label>
+                        <input type="text" id="name" name="name" placeholder="Votre nom et prénom" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="register-email"><i class="fas fa-envelope"></i> Adresse Email</label>
+                        <input type="email" id="register-email" name="email" placeholder="votre@email.com" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="register-password"><i class="fas fa-lock"></i> Mot de passe</label>
+                        <div class="password-input">
+                            <input type="password" id="register-password" name="password" placeholder="Créez un mot de passe" required>
+                            <button type="button" class="toggle-password" id="toggleRegisterPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <small class="password-hint">Minimum 8 caractères avec majuscules, minuscules et chiffres</small>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="confirm-password"><i class="fas fa-lock"></i> Confirmer le mot de passe</label>
+                        <div class="password-input">
+                            <input type="password" id="confirm-password" name="confirmPassword" placeholder="Répétez le mot de passe" required>
+                            <button type="button" class="toggle-password" id="toggleConfirmPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="phone"><i class="fas fa-phone"></i> Téléphone (optionnel)</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+216 XX XXX XXX">
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="newsletter" checked>
+                            <span>S'inscrire à la newsletter pour recevoir nos offres</span>
+                        </label>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="terms" required>
+                            <span>J'accepte les <a href="#" class="terms-link">conditions générales</a> et la <a href="#" class="terms-link">politique de confidentialité</a></span>
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-user-plus"></i> Créer mon compte
+                    </button>
+                    
+                    <div class="form-footer">
+                        <p>Déjà un compte ? <a href="#" class="switch-form" data-target="login">Se connecter</a></p>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Bannière de bienvenue -->
+            <div class="welcome-banner">
+                <div class="banner-content">
+                    <h2>Bienvenue chez Zynia</h2>
+                    <p>Découvrez nos produits botaniques naturels et profitez de nombreux avantages :</p>
+                    
+                    <ul class="benefits-list">
+                        <li><i class="fas fa-check-circle"></i> Suivi de vos commandes</li>
+                        <li><i class="fas fa-check-circle"></i> Historique d'achats</li>
+                        <li><i class="fas fa-check-circle"></i> Offres exclusives</li>
+                        <li><i class="fas fa-check-circle"></i> Liste de souhaits</li>
+                        <li><i class="fas fa-check-circle"></i> Livraison rapide</li>
+                        <li><i class="fas fa-check-circle"></i> Retours facilités</li>
+                    </ul>
+                    
+                    <div class="testimonial">
+                        <p>"Des produits naturels d'excellente qualité. Ma peau n'a jamais été aussi belle!"</p>
+                        <span>- Amel, cliente fidèle</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <!-- Colonne 1 : Boutique -->
+            <div class="footer-col">
+                <h3>Boutique</h3>
+                <ul>
+                    <li><a href="index.html">Tous les produits</a></li>
+                    <li><a href="visage.html">Visage</a></li>
+                    <li><a href="corps.html">Corps</a></li>
+                    <li><a href="cheveux.html">Cheveux</a></li>
+                    <li><a href="solaire.html">Solaire</a></li>
+                </ul>
+            </div>
+
+            <!-- Colonne 2 : Nos Boutiques -->
+            <div class="footer-col">
+                <h3>Nos Boutiques</h3>
+                <ul>
+                    <li><a href="#">LA MARSA</a></li>
+                    <li><a href="#">LE PASSAGE</a></li>
+                    <li><a href="#">SPAX</a></li>
+                    <li><a href="#">DUERBA</a></li>
+                </ul>
+            </div>
+
+            <!-- Colonne 3 : Politique -->
+            <div class="footer-col">
+                <h3>Politique</h3>
+                <ul>
+                    <li><a href="#">Expédition et retours</a></li>
+                    <li><a href="#">Éthique de boutique</a></li>
+                    <li><a href="#">Moyens de paiement</a></li>
+                    <li><a href="#">Certifications</a></li>
+                    <li><a href="#">Mentions légales</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+
+            <!-- Colonne 4 : Service client -->
+            <div class="footer-col">
+                <h3>Service client</h3>
+                <p class="contact-info">
+                    Tél : +216 28 482 752<br>
+                    E-mail : contact@aeeptika-lab.com
+                </p>
+                <div class="footer-social">
+                    <a href="https://www.instagram.com/zynia.botanicals/"><img src="image/instagram.png" alt="Instagram"></a>
+                    <a href="https://www.facebook.com/Zynia.Botanicals/mentions/"><img src="image/facebook.png" alt="Facebook"></a>
+                
+                </div>
+            </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="footer-bottom">
+            <p>&copy; 2025 par Aseptika Lab</p>
+        </div>
+    </footer>
+        <script src="connexion.js"></script>
+        
+   
+   
+</body>
+</html>

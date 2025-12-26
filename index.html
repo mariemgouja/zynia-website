@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zynia</title>
+    <link rel="stylesheet" href="style2.css">
+    
+    <!-- SCRIPT DU PANIER (juste le code JavaScript) -->
+    <script>
+    // ==================== SCRIPT PANIER ====================
+    class Panier {
+        constructor() {
+            this.items = this.chargerPanier();
+            this.mettreAJourBadge();
+        }
+
+        chargerPanier() {
+            const panier = localStorage.getItem('panier');
+            return panier ? JSON.parse(panier) : [];
+        }
+
+        sauvegarderPanier() {
+            localStorage.setItem('panier', JSON.stringify(this.items));
+            this.mettreAJourBadge();
+        }
+
+        ajouterProduit(produit) {
+            const produitExistant = this.items.find(item => item.id === produit.id);
+            
+            if (produitExistant) {
+                produitExistant.quantite += produit.quantite || 1;
+            } else {
+                produit.quantite = produit.quantite || 1;
+                this.items.push(produit);
+            }
+            
+            this.sauvegarderPanier();
+            this.afficherNotification(produit.nom);
+        }
+
+        mettreAJourBadge() {
+            const badges = document.querySelectorAll('.badge');
+            badges.forEach(badge => {
+                const totalItems = this.items.reduce((sum, item) => sum + item.quantite, 0);
+                badge.textContent = totalItems;
+            });
+        }
+
+        afficherNotification(nomProduit) {
+            const notifsExistantes = document.querySelectorAll('.notification-panier');
+            notifsExistantes.forEach(notif => notif.remove());
+
+            const notification = document.createElement('div');
+            notification.className = 'notification-panier';
+            notification.innerHTML = `
+                <span>✓ ${nomProduit} ajouté au panier</span>
+                <a href="pann.html">Voir le panier</a>
+            `;
+            
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #4CAF50;
+                color: white;
+                padding: 12px 18px;
+                border-radius: 6px;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                z-index: 9999;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                animation: slideIn 0.3s ease;
+                font-size: 14px;
+            `;
+            
+            const link = notification.querySelector('a');
+            link.style.cssText = `
+                color: white;
+                text-decoration: underline;
+                font-weight: bold;
+                background: rgba(255,255,255,0.2);
+                padding: 4px 8px;
+                border-radius: 3px;
+                margin-left: 5px;
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+    }
+
+    // Initialiser le panier global
+    const panier = new Panier();
+
+    // Fonction pour ajouter un produit au panier
+    function ajouterAuPanier(id, nom, prix, image = '') {
+        const produit = {
+            id: id,
+            nom: nom,
+            prix: parseFloat(prix),
+            image: image,
+            quantite: 1
+        };
+        
+        panier.ajouterProduit(produit);
+        
+        // Animation du bouton
+        if (event && event.target) {
+            const bouton = event.target;
+            const texteOriginal = bouton.innerHTML;
+            bouton.innerHTML = '✓ Ajouté !';
+            bouton.style.backgroundColor = '#4CAF50';
+            bouton.style.color = 'white';
+            
+            setTimeout(() => {
+                bouton.innerHTML = texteOriginal;
+                bouton.style.backgroundColor = '';
+                bouton.style.color = '';
+            }, 2000);
+        }
+    }
+
+    // Initialisation au chargement
+    document.addEventListener('DOMContentLoaded', function() {
+        // Mettre à jour le badge
+        panier.mettreAJourBadge();
+    });
+
+    // Exposer les fonctions globalement
+    window.ajouterAuPanier = ajouterAuPanier;
+    window.panier = panier;
+    </script>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="left-side">
+            <div class="social-media">
+                <a href="https://www.instagram.com/zynia.botanicals/"><img src="image/facebook.png" alt="Facebook"></a>
+                <a href="https://www.facebook.com/Zynia.Botanicals/mentions/"><img src="image/instagram.png" alt="Instagram"></a>
+            </div>
+        </div>
+        <div class="logo">Zynia <span>Botanical Cosmetics</span></div>
+        <div class="right-side">
+            <a href="connexion.html" class="connexion">
+                <img src="image/user.png" alt="User" class="user-icon">
+                <span>Connexion</span>
+            </a>
+            <button class="panier"><a href="pann.html">Panier</a> <span class="badge">0</span></button>
+        </div>
+    </header>
+
+    <!-- NAVBAR CATEGORIES -->
+    <nav class="navbar2">
+        <a href="index.html" class="cat">TOUS LES PRODUITS</a>
+        <a href="visage.html" class="cat">VISAGE</a>
+        <a href="corps.html" class="cat">CORPS</a>
+        <a href="cheveux.html" class="cat">CHEVEUX</a>
+        <a href="solaire.html" class="cat">SOLAIRE</a>
+    </nav>
+
+    <!-- PARTIE PRINCIPALE NOS PRODUITS -->
+    <div class="PartiePrincipale">
+        <img src="image/ImagePrincipaleTousLesProduits.png" alt="Nos Produits">
+        <span class="partiePricialeSpan">NOS PRODUITS</span>
+    </div>
+
+    <!-- SECTION NOUVEAUTÉS -->
+    <section class="nouveautes">
+        <h2 class="titre-section">Nouveautés</h2>
+        <div class="produits-container">
+            <div class="produit">
+                <img src="image/masque.png" alt="Masque">
+                <h3>Masque</h3>
+                <p class="prix">15DT</p>
+                <div class="actions">
+                    <button class="btn-panier" onclick="ajouterAuPanier('masque-1', 'Masque', 15, 'image/masque.png')">🛒</button>
+                </div>
+            </div>
+            <div class="produit">
+                <img src="image/baumeBronzante.png" alt="Baume Bronzante">
+                <h3>Baume Bronzante</h3>
+                <p class="prix">18DT</p>
+                <div class="actions">
+                    <button class="btn-panier" onclick="ajouterAuPanier('baume-bronzante-1', 'Baume Bronzante', 18, 'image/baumeBronzante.png')">🛒</button>
+                </div>
+            </div>
+            <div class="produit">
+                <img src="image/serumConcombre.png" alt="Serum Concombre">
+                <h3>Serum Concombre</h3>
+                <p class="prix">20DT</p>
+                <div class="actions">
+                    <button class="btn-panier" onclick="ajouterAuPanier('serum-concombre-1', 'Serum Concombre', 20, 'image/serumConcombre.png')">🛒</button>
+                </div>
+            </div>
+            <div class="produit">
+                <img src="image/huileBronzante.png" alt="Huile Bronzante">
+                <h3>Huile Bronzante</h3>
+                <p class="prix">22DT</p>
+                <div class="actions">
+                    <button class="btn-panier" onclick="ajouterAuPanier('huile-bronzante-1', 'Huile Bronzante', 22, 'image/huileBronzante.png')">🛒</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARTIE PRINCIPALE VISAGE -->
+    <div class="PartiePrincipale visageSection">
+        <img src="image/visagePaRTIEPRINCIpALE.png" alt="Visage">
+        <span class="partiePricialeSpan">VISAGE</span>
+    </div>
+
+    <section class="produits-visage">
+        <h2 class="titre-section">Visage</h2>
+        <div class="produits-container">
+            <div class="produit">
+                <img src="image/eauMicellaire.png" alt="Eau Micellaire">
+                <h3>Eau Micellaire</h3>
+                <p class="prix">14DT</p>
+                <div class="actions">
+                    <button class="btn-panier" onclick="ajouterAuPanier('eau-micellaire-1', 'Eau Micellaire', 14, 'image/eauMicellaire.png')">🛒</button>
+                </div>
+            </div>
+            <div class="produit">
+                <img src="image/gloss.png" alt="Gloss">
+                <h3>Gloss – 3 couleurs</h3>
+                <select class="choix-couleur">
+                    <option value="rose">Rose</option>
+                    <option value="rouge">Rouge</option>
+                    <option value="orange">Orange</option>
+                </select>
+                <p class="prix">12DT</p>
+                <div class="actions">
+                    <button class="btn-panier" onclick="ajouterAuPanier('gloss-1', 'Gloss – 3 couleurs', 12, 'image/gloss.png')">🛒</button>
+                </div>
+            </div>
+            <div class="produit">
+                <img src="image/serumConcombre.png" alt="Serum Concombre">
+                <h3>Serum Concombre</h3>
+                <p class="prix">18DT</p>
+                <div class="actions">
+                    <button class="btn-panier" onclick="ajouterAuPanier('serum-concombre-2', 'Serum Concombre', 18, 'image/serumConcombre.png')">🛒</button>
+                </div>
+            </div>
+            <div class="produit">
+                <img src="image/gelNettoyant.png" alt="Gel Nettoyant">
+                <h3>Gel Nettoyant</h3>
+                <p class="prix">20DT</p>
+                <div class="actions">
+                    <button class="btn-panier" onclick="ajouterAuPanier('gel-nettoyant-1', 'Gel Nettoyant', 20, 'image/gelNettoyant.png')">🛒</button>
+                </div>
+            </div>
+        </div>
+        <div class="voir-plus-container">
+            <a href="visage.html" class="voir-plus-btn">Voir plus</a>
+        </div>
+    </section>
+
+    <!-- PARTIE PRINCIPALE CORPS -->
+    <div class="PartiePrincipale corpsSection">
+        <img src="image/imageprincipalcorps.avif" alt="Corps">
+        <span class="partiePricialeSpan">CORPS</span>
+    </div>
+
+    <section class="produits-corps">
+        <h2 class="titre-section">Corps</h2>
+        <div class="produits-container">
+            <div class="produit">
+                <img src="image/brumeParfumée.png" alt="Brume Parfumée">
+                <h3>Brume Parfumée</h3>
+                <p class="prix">15DT</p>
+                <div class="actions">
+                    <button class="btn-panier" onclick="ajouterAuPanier('brume-parfumee-1', 'Brume Parfumée', 15, 'image/brumeParfumée.png')">🛒</button>
+                </div>
+            </div>
+            <div class="produit">
+                <img src="image/deoSprayPeauSensible.png" alt="Déodorant Spray Peau Sensible">
+                <h3>Déodorant Spray Peau Sensible</h3>
+                <p class="prix">12DT</p>
+                <div class="actions">
+                    <button class="btn-panier" onclick="ajouterAuPanier('deo-spray-1', 'Déodorant Spray Peau Sensible', 12, 'image/deoSprayPeauSensible.png')">🛒</button>
+                </div>
+            </div>
+            <div class="produit">
+                <img src="image/GelDoucheMonoi.png" alt="Gel Douche Monoi">
+                <h3>Gel Douche Monoi</h3>
+                <p class="prix">18DT</p>
+                <div class="actions">
+                    <button class="btn-panier" onclick="ajouterAuPanier('gel-douche-monoi-1', 'Gel Douche Monoi', 18, 'image/GelDoucheMonoi.png')">🛒</button>
+                </div>
+            </div>
+            <div class="produit">
+                <img src="image/gelMain.png" alt="Gel pour les mains">
+                <h3>Gel pour les mains</h3>
+                <p class="prix">10DT</p>
+                <div class="actions">
+                    <button class="btn-panier" onclick="ajouterAuPanier('gel-main-1', 'Gel pour les mains', 10, 'image/gelMain.png')">🛒</button>
+                </div>
+            </div>
+        </div>
+        <div class="voir-plus-container">
+            <a href="corps.html" class="voir-plus-btn">Voir plus</a>
+        </div>
+    </section>
+
+    <!-- PARTIE PRINCIPALE CHEVEUX -->
+    <div class="PartiePrincipale cheveuxSection">
+        <img src="image/imageprincipalcheveux.png" alt="Cheveux">
+        <span class="partiePricialeSpan">CHEVEUX</span>
+    </div>
+
+    <section class="produits-cheveux">
+        <h2 class="titre-section">Cheveux</h2>
+        <div class="produits-container">
+            <div class="produit">
+                <img src="image/huileVIP.png" alt="Huile VIP">
+                <h3>Huile VIP</h3>
+                <p class="prix">22DT</p>
+                <div class="actions">
+                    <button class="btn-panier" onclick="ajouterAuPanier('huile-vip-1', 'Huile VIP', 22, 'image/huileVIP.png')">🛒</button>
+                </div>
+            </div>
+            <div class="produit">
+                <img src="image/masqueCacaoHuileD'avocat.png" alt="Masque Cacao Huile d'Avocat">
+                <h3>Masque Cacao Huile d'Avocat</h3>
+                <p class="prix">20DT</p>
+                <div class="actions">
+                    <button class="btn-panier" onclick="ajouterAuPanier('masque-cacao-avocat-1', 'Masque Cacao Huile d\'Avocat', 20, 'image/masqueCacaoHuileD\'avocat.png')">🛒</button>
+                </div>
+            </div>
+            <div class="produit">
+                <img src="image/spray.png" alt="Spray">
+                <h3>Spray</h3>
+                <p class="prix">18DT</p>
+                <div class="actions">
+                    <button class="btn-panier" onclick="ajouterAuPanier('spray-1', 'Spray', 18, 'image/spray.png')">🛒</button>
+                </div>
+            </div>
+            <div class="produit">
+                <img src="image/shampoingCurlies.png" alt="Shampoing Curlies">
+                <h3>Shampoing Curlies</h3>
+                <p class="prix">22DT</p>
+                <div class="actions">
+                    <button class="btn-panier" onclick="ajouterAuPanier('shampoo-curlies-1', 'Shampoing Curlies', 22, 'image/shampoingCurlies.png')">🛒</button>
+                </div>
+            </div>
+        </div>
+        <div class="voir-plus-container">
+            <a href="cheveux.html" class="voir-plus-btn">Voir plus</a>
+        </div>
+    </section>
+
+    <!-- PARTIE PRINCIPALE SOLAIRE -->
+    <div class="PartiePrincipale solaireSection">
+        <img src="image/imagePrincipaleSolaire.png" alt="Solaire">
+        <span class="partiePricialeSpan">SOLAIRE</span>
+    </div>
+
+    <section class="produits-solaire">
+        <h2 class="titre-section">Solaire</h2>
+        <div class="produits-container">
+            <div class="produit">
+                <img src="image/ecranProtecteurCheveux.png" alt="Écran Protecteur Cheveux">
+                <h3>Écran Protecteur Cheveux</h3>
+                <p class="prix">25DT</p>
+                <div class="actions">
+                    <button class="btn-panier" onclick="ajouterAuPanier('ecran-cheveux-1', 'Écran Protecteur Cheveux', 25, 'image/ecranProtecteurCheveux.png')">🛒</button>
+                </div>
+            </div>
+            <div class="produit">
+                <img src="image/EcranSPF50.png" alt="Écran SPF50">
+                <h3>Écran SPF50</h3>
+                <p class="prix">30DT</p>
+                <div class="actions">
+                    <button class="btn-panier" onclick="ajouterAuPanier('ecran-spf50-1', 'Écran SPF50', 30, 'image/EcranSPF50.png')">🛒</button>
+                </div>
+            </div>
+            <div class="produit">
+                <img src="image/huileBronzante.png" alt="Huile Bronzante">
+                <h3>Huile Bronzante</h3>
+                <p class="prix">28DT</p>
+                <div class="actions">
+                    <button class="btn-panier" onclick="ajouterAuPanier('huile-bronzante-2', 'Huile Bronzante', 28, 'image/huileBronzante.png')">🛒</button>
+                </div>
+            </div>
+            <div class="produit">
+                <img src="image/laitSolaire.png" alt="Lait Solaire">
+                <h3>Lait Solaire</h3>
+                <p class="prix">32DT</p>
+                <div class="actions">
+                    <button class="btn-panier" onclick="ajouterAuPanier('lait-solaire-1', 'Lait Solaire', 32, 'image/laitSolaire.png')">🛒</button>
+                </div>
+            </div>
+        </div>
+        <div class="voir-plus-container">
+            <a href="solaire.html" class="voir-plus-btn">Voir plus</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>Boutique</h3>
+                <ul>
+                    <li><a href="index.html">Tous les produits</a></li>
+                    <li><a href="visage.html">Visage</a></li>
+                    <li><a href="corps.html">Corps</a></li>
+                    <li><a href="cheveux.html">Cheveux</a></li>
+                    <li><a href="solaire.html">Solaire</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Nos Boutiques</h3>
+                <ul>
+                    <li><a href="#">LA MARSA</a></li>
+                    <li><a href="#">LE PASSAGE</a></li>
+                    <li><a href="#">SPAX</a></li>
+                    <li><a href="#">DUERBA</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Politique</h3>
+                <ul>
+                    <li><a href="#">Expédition et retours</a></li>
+                    <li><a href="#">Éthique de boutique</a></li>
+                    <li><a href="#">Moyens de paiement</a></li>
+                    <li><a href="#">Certifications</a></li>
+                    <li><a href="#">Mentions légales</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Service client</h3>
+                <p class="contact-info">
+                    Tél : +216 28 482 752<br>
+                    E-mail : contact@aeeptika-lab.com
+                </p>
+                <div class="footer-social">
+                    <a href="https://www.instagram.com/zynia.botanicals/"><img src="image/instagram.png" alt="Instagram"></a>
+                    <a href="https://www.facebook.com/Zynia.Botanicals/mentions/"><img src="image/facebook.png" alt="Facebook"></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 par Aseptika Lab</p>
+        </div>
+    </footer>
+
+</body>
+</html>

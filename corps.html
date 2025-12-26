@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zynia – Produits Corps</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="corps.css">
+    
+    <!-- SCRIPT DU PANIER -->
+    <script>
+    // ==================== SCRIPT PANIER ====================
+    class Panier {
+        constructor() {
+            this.items = this.chargerPanier();
+            this.mettreAJourBadge();
+        }
+
+        chargerPanier() {
+            const panier = localStorage.getItem('panier');
+            return panier ? JSON.parse(panier) : [];
+        }
+
+        sauvegarderPanier() {
+            localStorage.setItem('panier', JSON.stringify(this.items));
+            this.mettreAJourBadge();
+        }
+
+        ajouterProduit(produit) {
+            const produitExistant = this.items.find(item => item.id === produit.id);
+            
+            if (produitExistant) {
+                produitExistant.quantite += produit.quantite || 1;
+            } else {
+                produit.quantite = produit.quantite || 1;
+                this.items.push(produit);
+            }
+            
+            this.sauvegarderPanier();
+            this.afficherNotification(produit.nom);
+        }
+
+        mettreAJourBadge() {
+            const badges = document.querySelectorAll('.badge');
+            badges.forEach(badge => {
+                const totalItems = this.items.reduce((sum, item) => sum + item.quantite, 0);
+                badge.textContent = totalItems;
+            });
+        }
+
+        afficherNotification(nomProduit) {
+            const notifsExistantes = document.querySelectorAll('.notification-panier');
+            notifsExistantes.forEach(notif => notif.remove());
+
+            const notification = document.createElement('div');
+            notification.className = 'notification-panier';
+            notification.innerHTML = `
+                <span>✓ ${nomProduit} ajouté au panier</span>
+                <a href="pann.html">Voir le panier</a>
+            `;
+            
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #4CAF50;
+                color: white;
+                padding: 12px 18px;
+                border-radius: 6px;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                z-index: 9999;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                animation: slideIn 0.3s ease;
+                font-size: 14px;
+            `;
+            
+            const link = notification.querySelector('a');
+            link.style.cssText = `
+                color: white;
+                text-decoration: underline;
+                font-weight: bold;
+                background: rgba(255,255,255,0.2);
+                padding: 4px 8px;
+                border-radius: 3px;
+                margin-left: 5px;
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+    }
+
+    // Initialiser le panier global
+    const panier = new Panier();
+
+    // Fonction pour ajouter un produit au panier
+    function ajouterAuPanier(id, nom, prix, image = '') {
+        const produit = {
+            id: id,
+            nom: nom,
+            prix: parseFloat(prix),
+            image: image,
+            quantite: 1
+        };
+        
+        panier.ajouterProduit(produit);
+        
+        // Animation du bouton
+        if (event && event.target) {
+            const bouton = event.target;
+            const texteOriginal = bouton.innerHTML;
+            bouton.innerHTML = '✓ Ajouté !';
+            bouton.style.backgroundColor = '#4CAF50';
+            bouton.style.color = 'white';
+            
+            setTimeout(() => {
+                bouton.innerHTML = texteOriginal;
+                bouton.style.backgroundColor = '';
+                bouton.style.color = '';
+            }, 2000);
+        }
+    }
+
+    // Initialisation au chargement
+    document.addEventListener('DOMContentLoaded', function() {
+        // Mettre à jour le badge
+        panier.mettreAJourBadge();
+    });
+
+    // Exposer les fonctions globalement
+    window.ajouterAuPanier = ajouterAuPanier;
+    window.panier = panier;
+    </script>
+    
+    <style>
+    /* Style pour "Pré-commande" BORDO */
+    .precommande {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background: #800020; /* BORDO */
+        color: white;
+        padding: 5px 12px;
+        border-radius: 10px;
+        font-size: 12px;
+        font-weight: bold;
+        text-transform: uppercase;
+        z-index: 1;
+        margin-left: 5px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    
+    /* S'assurer que .produit a position relative pour le precommande */
+    .produit {
+        position: relative;
+    }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="left-side">
+            <div class="social-media">
+                <a href="#"><img src="image/instagram.png" alt=""></a>
+                <a href="#"><img src="image/facebook.png" alt=""></a>
+            </div>
+        </div>
+
+        <div class="logo">Zynia <span>Botanical Cosmetics</span></div>
+
+        <div class="right-side">
+            <a href="connexion.html" class="connexion">
+                <img src="image/user.png" alt="" class="user-icon">
+                <span>Connexion</span>
+            </a>
+            <button class="panier"><a href="pann.html">panier</a> <span class="badge">0</span></button>
+        </div>
+    </header>
+
+    <!-- NAVBAR 2 -->
+    <nav class="navbar2">
+        <a href="index.html" class="cat">TOUS LES PRODUITS</a>
+        <a href="visage.html" class="cat">VISAGE</a>
+        <a href="corps.html" class="cat active">CORPS</a>
+        <a href="cheveux.html" class="cat">CHEVEUX</a>
+        <a href="solaire.html" class="cat">SOLAIRE</a>
+    </nav>
+
+    <!-- BANNIÈRE -->
+    <div class="PartiePrincipale">
+        <img src="image/imageprincipalcorps.avif" alt="">
+        <span class="partiePricialeSpan">CORPS</span>
+    </div>
+
+    <!-- TOUS LES PRODUITS -->
+    <div class="partie">
+        <div class="grid-produits">
+
+            <!-- Produit 1 -->
+            <div class="produit">
+                <a href="brume-sensuelle.html" class="produit-link">
+                    <span class="precommande">Pré-commande</span>
+                    <img src="image/brumeSensuelle.png" alt="">
+                    <h3>Brume Parfumée Sensuelle 250mL</h3>
+                    <p class="prix">16,000 dt</p>
+                </a>
+                <button class="btn-panier" onclick="ajouterAuPanier('brume-sensuelle-250ml', 'Brume Parfumée Sensuelle 250mL', 16.000, 'image/brumeSensuelle.png')">🛒</button>
+            </div>
+
+            <!-- Produit 2 -->
+            <div class="produit">
+                <a href="brume-sensuelle-pailletee.html" class="produit-link">
+                    <span class="precommande">Pré-commande</span>
+                    <img src="image/brume sensuelle pailletée.avif" alt="">
+                    <h3>Brume Parfumée Sensuelle Pailletée</h3>
+                    <p class="prix">17,500 dt</p>
+                </a>
+                <button class="btn-panier" onclick="ajouterAuPanier('brume-sensuelle-pailletee', 'Brume Parfumée Sensuelle Pailletée', 17.500, 'image/brume sensuelle pailletée.avif')">🛒</button>
+            </div>
+
+            <!-- Produit 3 -->
+            <div class="produit">
+                <a href="brume-divine.html" class="produit-link">
+                    <span class="precommande">Pré-commande</span>
+                    <img src="image/brume davine.avif" alt="">
+                    <h3>Brume Parfumée Divine 250mL</h3>
+                    <p class="prix">16,000 dt</p>
+                </a>
+                <button class="btn-panier" onclick="ajouterAuPanier('brume-divine-250ml', 'Brume Parfumée Divine 250mL', 16.000, 'image/brume davine.avif')">🛒</button>
+            </div>
+
+            <!-- Produit 4 -->
+            <div class="produit">
+                <a href="brume-seductrice.html" class="produit-link">
+                    <span class="precommande">Pré-commande</span>
+                    <img src="image/brume séductrice.avif" alt="">
+                    <h3>Brume Parfumée Séductrice</h3>
+                    <p class="prix">14,500 dt</p>
+                </a>
+                <button class="btn-panier" onclick="ajouterAuPanier('brume-seductrice', 'Brume Parfumée Séductrice', 14.500, 'image/brume séductrice.avif')">🛒</button>
+            </div>
+
+            <!-- Produit 5 -->
+            <div class="produit">
+                <a href="gel-douche-abricot.html" class="produit-link">
+                    <span class="precommande">Pré-commande</span>
+                    <img src="image/gel douche abricot.avif" alt="">
+                    <h3>Gel Douche Abricot</h3>
+                    <p class="prix">9,900 dt</p>
+                </a>
+                <button class="btn-panier" onclick="ajouterAuPanier('gel-douche-abricot', 'Gel Douche Abricot', 9.900, 'image/gel douche abricot.avif')">🛒</button>
+            </div>
+
+            <!-- Produit 6 -->
+            <div class="produit">
+                <a href="gel-douche-monoi.html" class="produit-link">
+                    <span class="precommande">Pré-commande</span>
+                    <img src="image/gel douche monoi.avif" alt="">
+                    <h3>Gel Douche Monoi</h3>
+                    <p class="prix">9,900 dt</p>
+                </a>
+                <button class="btn-panier" onclick="ajouterAuPanier('gel-douche-monoi', 'Gel Douche Monoi', 9.900, 'image/gel douche monoi.avif')">🛒</button>
+            </div>
+
+            <!-- Produit 7 -->
+            <div class="produit">
+                <a href="gel-douche-marine.html" class="produit-link">
+                    <span class="precommande">Pré-commande</span>
+                    <img src="image/gel douche marine.avif" alt="">
+                    <h3>Gel Douche Marine</h3>
+                    <p class="prix">9,900 dt</p>
+                </a>
+                <button class="btn-panier" onclick="ajouterAuPanier('gel-douche-marine', 'Gel Douche Marine', 9.900, 'image/gel douche marine.avif')">🛒</button>
+            </div>
+
+            <!-- Produit 8 -->
+            <div class="produit">
+                <a href="gel-douche-pink-trip.html" class="produit-link">
+                    <span class="precommande">Pré-commande</span>
+                    <img src="image/gel douche pink trip.avif" alt="">
+                    <h3>Gel Douche Pink Trip</h3>
+                    <p class="prix">9,900 dt</p>
+                </a>
+                <button class="btn-panier" onclick="ajouterAuPanier('gel-douche-pink-trip', 'Gel Douche Pink Trip', 9.900, 'image/gel douche pink trip.avif')">🛒</button>
+            </div>
+
+            <!-- Produit 9 -->
+            <div class="produit">
+                <a href="deodorant-magnolia.html" class="produit-link">
+                    <span class="precommande">Pré-commande</span>
+                    <img src="image/deodorant magnolia.avif" alt="">
+                    <h3>Déodorant Spray Douceur Magnolia</h3>
+                    <p class="prix">6,900 dt</p>
+                </a>
+                <button class="btn-panier" onclick="ajouterAuPanier('deodorant-magnolia', 'Déodorant Spray Douceur Magnolia', 6.900, 'image/deodorant magnolia.avif')">🛒</button>
+            </div>
+
+            <!-- Produit 10 -->
+            <div class="produit">
+                <a href="deodorant-muguet.html" class="produit-link">
+                    <span class="precommande">Pré-commande</span>
+                    <img src="image/déodorant muguet.avif" alt="">
+                    <h3>Déodorant Spray Secret De Muguet</h3>
+                    <p class="prix">6,900 dt</p>
+                </a>
+                <button class="btn-panier" onclick="ajouterAuPanier('deodorant-muguet', 'Déodorant Spray Secret De Muguet', 6.900, 'image/déodorant muguet.avif')">🛒</button>
+            </div>
+
+            <!-- Produit 11 -->
+            <div class="produit">
+                <a href="deodorant-coton.html" class="produit-link">
+                    <span class="precommande">Pré-commande</span>
+                    <img src="image/déodorant de coton.avif" alt="">
+                    <h3>Déodorant Spray Fleur De Coton</h3>
+                    <p class="prix">6,900 dt</p>
+                </a>
+                <button class="btn-panier" onclick="ajouterAuPanier('deodorant-coton', 'Déodorant Spray Fleur De Coton', 6.900, 'image/déodorant de coton.avif')">🛒</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+
+            <div class="footer-col">
+                <h3>Boutique</h3>
+                <ul>
+                    <li><a href="index.html">Tous les produits</a></li>
+                    <li><a href="visage.html">Visage</a></li>
+                    <li><a href="corps.html">Corps</a></li>
+                    <li><a href="cheveux.html">Cheveux</a></li>
+                    <li><a href="solaire.html">Solaire</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Nos Boutiques</h3>
+                <ul>
+                    <li><a href="#">LA MARSA</a></li>
+                    <li><a href="#">LE PASSAGE</a></li>
+                    <li><a href="#">SFAX</a></li>
+                    <li><a href="#">DJERBA</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Politique</h3>
+                <ul>
+                    <li><a href="#">Expédition et retours</a></li>
+                    <li><a href="#">Éthique de boutique</a></li>
+                    <li><a href="#">Moyens de paiement</a></li>
+                    <li><a href="#">Certifications</a></li>
+                    <li><a href="#">Mentions légales</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Service client</h3>
+                <p class="contact-info">
+                    Tél : +216 28 482 752<br>
+                    E-mail : contact@aeeptika-lab.com
+                </p>
+                <div class="footer-social">
+                    <a href="https://www.instagram.com/zynia.botanicals/"><img src="image/instagram.png" alt=""></a>
+                    <a href="https://www.facebook.com/Zynia.Botanicals/mentions/"><img src="image/facebook.png" alt=""></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 par Aseptika Lab</p>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,109 @@
+/* ================= GLOBAL ================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+a { text-decoration: none; }
+img { display: block; max-width: 100%; }
+
+/* ================= NAVBAR ================= */
+.navbar, .navbar2 { 
+    width: 100%;
+    display: flex;
+    align-items: center;
+    background: white;
+}
+
+.navbar { justify-content: space-between; padding: 14px 40px; }
+.left-side, .right-side { display: flex; align-items: center; gap: 12px; }
+.social-media { display: flex; gap: 10px; }
+.social-media img, .user-icon { width: 32px; height: 32px; object-fit: contain; }
+.logo { font-size: 44px; font-weight: 500; text-align: center; line-height: 1; }
+.logo span { display: block; font-size: 12px; font-weight: 300; letter-spacing: 1px; }
+.connexion { display: flex; align-items: center; gap: 8px; color: #111; font-size: 14px; }
+.panier { background: transparent; border: 1px solid #e0e0e0; padding: 8px 15px; border-radius: 12px; cursor: pointer; font-size: 16px; position: relative; }
+.badge { background: black; color: white; padding: 3px 7px; border-radius: 50%; font-size: 12px; margin-left: 5px; }
+
+.navbar2 { justify-content: center; gap: 25px; padding: 15px 0; border-top: 1px solid #eee; border-bottom: 1px solid #eee; flex-wrap: wrap; }
+.navbar2 .cat { text-decoration: none; color: black; padding: 8px 18px; border-radius: 5px; font-weight: bold; border: 1px solid #ccc; transition: 0.3s; }
+.navbar2 .cat:hover { background: #f5f5f5; border-color: #aaa; }
+
+
+
+/* ================= PARTIE PRINCIPALE ================= */
+.PartiePrincipale {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    margin: 30px auto 60px;
+}
+.PartiePrincipale img {
+    width: 100%;
+    height: 350px;
+    display: block;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    object-fit: cover;
+}
+.partiePricialeSpan {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(0,0,0,0.35);
+    color: #fff;
+    padding: 15px 25px;
+    font-size: 20px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+/* Sections spécifiques */
+.PartiePrincipale.visageSection,
+.PartiePrincipale.corpsSection,
+.PartiePrincipale.solaireSection,
+.PartiePrincipale.cheveuxSection {
+    margin-top: 60px;
+}
+
+
+
+/* ================= FOOTER ================= */
+.footer { background: #f9f9f9; padding: 50px 40px 20px; margin-top: 60px; border-top: 1px solid #eee; }
+.footer-container { display: grid; grid-template-columns: repeat(4,1fr); gap: 40px; max-width: 1200px; margin: 0 auto; }
+.footer-col h3 { font-size: 16px; font-weight: 600; margin-bottom: 20px; color: #111; text-transform: uppercase; letter-spacing: 1px; }
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 12px; }
+.footer-col ul li a { color: #555; font-size: 14px; transition: 0.2s; }
+.footer-col ul li a:hover { color: #111; }
+.contact-info { color: #555; font-size: 14px; line-height: 1.6; margin-bottom: 20px; }
+.footer-social { display: flex; gap: 15px; }
+.footer-social img { width: 20px; height: 20px; opacity: 0.7; transition: 0.2s; }
+.footer-social img:hover { opacity: 1; }
+.footer-bottom { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid #e0e0e0; color: #777; font-size: 13px; }
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 900px) {
+    .PartiePrincipale img { height: 280px; }
+    .partiePricialeSpan { font-size: 18px; padding: 12px 20px; }
+    .produit { width: calc(50% - 20px); }
+    .footer-container { grid-template-columns: repeat(2,1fr); gap: 30px; }
+}
+@media (max-width: 600px) {
+    .PartiePrincipale img { height: 220px; }
+    .partiePricialeSpan { font-size: 16px; padding: 10px 18px; letter-spacing: 1px; }
+    .produit { width: 100%; }
+    .navbar { padding: 12px 18px; }
+    .logo { font-size: 34px; }
+    .social-media img, .user-icon { width: 18px; height: 18px; }
+    .navbar2 { gap: 10px; padding: 10px; }
+    .navbar2 .cat { padding: 8px 14px; font-size: 12px; }
+    .footer { padding: 40px 20px 20px; }
+    .footer-container { grid-template-columns: 1fr; gap: 30px; }
+}

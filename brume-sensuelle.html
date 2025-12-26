@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brume Parfumée Sensuelle 250ml – Zynia</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="produit.css">
+    
+    <!-- SCRIPT DU PANIER -->
+    <script>
+    // ==================== SCRIPT PANIER ====================
+    class Panier {
+        constructor() {
+            this.items = this.chargerPanier();
+            this.mettreAJourBadge();
+        }
+
+        chargerPanier() {
+            const panier = localStorage.getItem('panier');
+            return panier ? JSON.parse(panier) : [];
+        }
+
+        sauvegarderPanier() {
+            localStorage.setItem('panier', JSON.stringify(this.items));
+            this.mettreAJourBadge();
+        }
+
+        ajouterProduit(produit) {
+            const produitExistant = this.items.find(item => item.id === produit.id);
+            
+            if (produitExistant) {
+                produitExistant.quantite += produit.quantite || 1;
+            } else {
+                produit.quantite = produit.quantite || 1;
+                this.items.push(produit);
+            }
+            
+            this.sauvegarderPanier();
+            this.afficherNotification(produit.nom);
+        }
+
+        mettreAJourBadge() {
+            const badges = document.querySelectorAll('.badge');
+            badges.forEach(badge => {
+                const totalItems = this.items.reduce((sum, item) => sum + item.quantite, 0);
+                badge.textContent = totalItems;
+            });
+        }
+
+        afficherNotification(nomProduit) {
+            const notifsExistantes = document.querySelectorAll('.notification-panier');
+            notifsExistantes.forEach(notif => notif.remove());
+
+            const notification = document.createElement('div');
+            notification.className = 'notification-panier';
+            notification.innerHTML = `
+                <span>✓ ${nomProduit} ajouté au panier</span>
+                <a href="pann.html">Voir le panier</a>
+            `;
+            
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #4CAF50;
+                color: white;
+                padding: 12px 18px;
+                border-radius: 6px;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                z-index: 9999;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                animation: slideIn 0.3s ease;
+                font-size: 14px;
+            `;
+            
+            const link = notification.querySelector('a');
+            link.style.cssText = `
+                color: white;
+                text-decoration: underline;
+                font-weight: bold;
+                background: rgba(255,255,255,0.2);
+                padding: 4px 8px;
+                border-radius: 3px;
+                margin-left: 5px;
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+    }
+
+    // Initialiser le panier global
+    const panier = new Panier();
+
+    // Fonction pour ajouter CE produit au panier
+    function ajouterCeProduitAuPanier() {
+        const quantite = parseInt(document.getElementById('quantite').value) || 1;
+        const produit = {
+            id: 'brume-sensuelle-250ml',
+            nom: 'Brume Parfumée Sensuelle 250mL',
+            prix: 16.000,
+            image: 'image/image brume sensuelle.avif',
+            quantite: quantite
+        };
+        
+        panier.ajouterProduit(produit);
+        
+        // Animation du bouton
+        const bouton = document.querySelector('.btn-ajouter');
+        const texteOriginal = bouton.innerHTML;
+        bouton.innerHTML = '✓ Ajouté au panier !';
+        bouton.style.backgroundColor = '#4CAF50';
+        bouton.style.color = 'white';
+        
+        setTimeout(() => {
+            bouton.innerHTML = texteOriginal;
+            bouton.style.backgroundColor = '';
+            bouton.style.color = '';
+        }, 2000);
+    }
+
+    // Fonction générique pour les autres pages
+    function ajouterAuPanier(id, nom, prix, image = '') {
+        const produit = {
+            id: id,
+            nom: nom,
+            prix: parseFloat(prix),
+            image: image,
+            quantite: 1
+        };
+        
+        panier.ajouterProduit(produit);
+        
+        // Animation du bouton
+        if (event && event.target) {
+            const bouton = event.target;
+            const texteOriginal = bouton.innerHTML;
+            bouton.innerHTML = '✓ Ajouté !';
+            bouton.style.backgroundColor = '#4CAF50';
+            bouton.style.color = 'white';
+            
+            setTimeout(() => {
+                bouton.innerHTML = texteOriginal;
+                bouton.style.backgroundColor = '';
+                bouton.style.color = '';
+            }, 2000);
+        }
+    }
+
+    // Initialisation au chargement
+    document.addEventListener('DOMContentLoaded', function() {
+        // Gestion du bouton Ajouter au panier
+        const boutonAjouter = document.querySelector('.btn-ajouter');
+        if (boutonAjouter) {
+            boutonAjouter.addEventListener('click', ajouterCeProduitAuPanier);
+        }
+        
+        // Gestion de l'input quantité
+        const inputQuantite = document.getElementById('quantite');
+        if (inputQuantite) {
+            inputQuantite.addEventListener('change', function() {
+                if (this.value < 1) this.value = 1;
+            });
+        }
+        
+        // Mettre à jour le badge
+        panier.mettreAJourBadge();
+        
+        // Corriger les chemins d'images dans le footer
+        const imagesFooter = document.querySelectorAll('.footer-social img');
+        imagesFooter.forEach(img => {
+            const src = img.getAttribute('src');
+            if (src && !src.startsWith('image/') && !src.startsWith('http')) {
+                img.src = 'image/' + src;
+            }
+        });
+    });
+
+    // Exposer les fonctions globalement
+    window.ajouterAuPanier = ajouterAuPanier;
+    window.panier = panier;
+    </script>
+
+    <style>
+    /* Styles pour la notification */
+    @keyframes slideIn {
+        from { transform: translateX(100%); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes slideOut {
+        from { transform: translateX(0); opacity: 1; }
+        to { transform: translateX(100%); opacity: 0; }
+    }
+
+    /* Style pour le bouton panier dans navbar */
+    .panier {
+        background: transparent;
+        border: 1px solid #e0e0e0;
+        padding: 8px 12px;
+        border-radius: 12px;
+        font-size: 14px;
+        color: #111;
+        display: inline-flex;
+        align-items: center;
+        cursor: pointer;
+        font-family: inherit;
+        text-decoration: none;
+    }
+    
+    .panier a {
+        text-decoration: none;
+        color: inherit;
+    }
+    
+    .badge {
+        background: #111;
+        color: #fff;
+        font-size: 11px;
+        padding: 2px 6px;
+        border-radius: 999px;
+        margin-left: 8px;
+    }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="left-side">
+            <div class="social-media">
+                <a href="#"><img src="image/instagram.png" alt="Instagram"></a>
+                <a href="#"><img src="image/facebook.png" alt="Facebook"></a>
+            </div>
+        </div>
+        <div class="logo">Zynia <span>Botanical Cosmetics</span></div>
+        <div class="right-side">
+            <a href="#" class="connexion">
+                <img src="image/user.png" alt="User" class="user-icon">
+                <span>Connexion</span>
+            </a>
+            <button class="panier" onclick="window.location.href='pann.html'">
+                Panier <span class="badge">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- PAGE PRODUIT DETAIL -->
+    <div class="produit-detail-page">
+        <div class="produit-detail-container">
+
+            <!-- Image produit -->
+            <div class="produit-image">
+                <img src="image/image brume sensuelle.avif" alt="Brume Parfumée Sensuelle 250mL">
+            </div>
+
+            <!-- Infos produit -->
+            <div class="produit-info">
+                <h1>Brume Parfumée Sensuelle 250mL</h1>
+                <p class="prix">16,000 DT</p>
+
+                <!-- Quantité -->
+                <div class="quantite-container">
+                    <label for="quantite">Quantité</label>
+                    <input type="number" id="quantite" min="1" value="1">
+                </div>
+
+                <!-- Boutons -->
+                <div class="buttons-container">
+                    <button class="btn-ajouter">Ajouter au panier</button>
+                </div>
+
+                <!-- Détails -->
+                <div class="details-produit">
+                    <h2>DÉTAILS D'ARTICLE</h2>
+                    <p>Contenance : 250ml</p>
+                    <p>Il s'agit d'une brume sans alcool, à base d'ingrédients naturels. Vaporiser sur votre corps pour une sensation de fraîcheur extrême.</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+
+            <div class="footer-col">
+                <h3>Boutique</h3>
+                <ul>
+                    <li><a href="tous.html">Tous les produits</a></li>
+                    <li><a href="visage.html">Visage</a></li>
+                    <li><a href="corps.html">Corps</a></li>
+                    <li><a href="cheveux.html">Cheveux</a></li>
+                    <li><a href="solaire.html">Solaire</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Nos Boutiques</h3>
+                <ul>
+                    <li><a href="#">LA MARSA</a></li>
+                    <li><a href="#">LE PASSAGE</a></li>
+                    <li><a href="#">SFAX</a></li>
+                    <li><a href="#">DJERBA</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Politique</h3>
+                <ul>
+                    <li><a href="#">Expédition et retours</a></li>
+                    <li><a href="#">Éthique de boutique</a></li>
+                    <li><a href="#">Moyens de paiement</a></li>
+                    <li><a href="#">Certifications</a></li>
+                    <li><a href="#">Mentions légales</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Service client</h3>
+                <p class="contact-info">
+                    Tél : +216 28 482 752<br>
+                    E-mail : contact@aeeptika-lab.com
+                </p>
+                <div class="footer-social">
+                    <a href="#"><img src="image/instagram.png" alt="Instagram"></a>
+                    <a href="#"><img src="image/facebook.png" alt="Facebook"></a>
+                    <a href="#"><img src="image/tiktok.png" alt="TikTok"></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 par Aseptika Lab</p>
+        </div>
+    </footer>
+
+</body>
+</html>

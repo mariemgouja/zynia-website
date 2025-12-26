@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nom du produit – Zynia</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="produit.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="left-side">
+            <div class="social-media">
+                <a href="#"><img src="image/instagram.png" alt=""></a>
+                <a href="#"><img src="image/facebook.png" alt=""></a>
+             
+            </div>
+        </div>
+        <div class="logo">Zynia <span>Botanical Cosmetics</span></div>
+        <div class="right-side">
+            <a href="#" class="connexion">
+                <img src="image/user.png" alt="" class="user-icon">
+                <span>Connexion</span>
+            </a>
+            <button class="panier"><a href="pann.html">panier</a> <span class="badge">0</span></button>
+        </div>
+    </header>
+
+    <!-- PAGE PRODUIT DETAIL -->
+    <div class="produit-detail-page">
+        <div class="produit-detail-container">
+
+            <!-- Image produit -->
+            <div class="produit-image">
+                <img src="image/brume séductrice.avif" alt="NOM_PRODUIT">
+            </div>
+
+            <!-- Infos produit -->
+            <div class="produit-info">
+                <h1>Brume Parfumée Séductrice</h1>
+                <p class="prix">14,500 dt</p>
+
+                <!-- Quantité -->
+                <div class="quantite-container">
+                    <label for="quantite">Quantité</label>
+                    <input type="number" id="quantite" min="1" value="1">
+                </div>
+
+                <!-- Boutons -->
+                <div class="buttons-container">
+                    <button class="btn-ajouter">Ajouter au panier</button>
+                </div>
+
+                <!-- Détails -->
+                <div class="details-produit">
+                    <h2>DÉTAILS D'ARTICLE</h2>
+                    <p>Brume parfumée au monoï, riche en glycérine pour rafraîchir et hydrater la peau après ou pendantl’exposition au soleil.</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+     <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+
+            <div class="footer-col">
+                <h3>Boutique</h3>
+                <ul>
+                    <li><a href="tous.html">Tous les produits</a></li>
+                    <li><a href="visage.html">Visage</a></li>
+                    <li><a href="corps.html">Corps</a></li>
+                    <li><a href="cheveux.html">Cheveux</a></li>
+                    <li><a href="solaire.html">Solaire</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Nos Boutiques</h3>
+                <ul>
+                    <li><a href="#">LA MARSA</a></li>
+                    <li><a href="#">LE PASSAGE</a></li>
+                    <li><a href="#">SFAX</a></li>
+                    <li><a href="#">DJERBA</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Politique</h3>
+                <ul>
+                    <li><a href="#">Expédition et retours</a></li>
+                    <li><a href="#">Éthique de boutique</a></li>
+                    <li><a href="#">Moyens de paiement</a></li>
+                    <li><a href="#">Certifications</a></li>
+                    <li><a href="#">Mentions légales</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Service client</h3>
+                <p class="contact-info">
+                    Tél : +216 28 482 752<br>
+                    E-mail : contact@aeeptika-lab.com
+                </p>
+                <div class="footer-social">
+                    <a href="#"><img src="instagram.png" alt=""></a>
+                    <a href="#"><img src="facebook.png" alt=""></a>
+                 
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 par Aseptika Lab</p>
+        </div>
+    </footer>
+ <script >// =========================
+// 🔥 PANIER – FONCTIONS UTILES
+// =========================
+
+// Charger le panier depuis localStorage
+function getPanier() {
+    let panier = localStorage.getItem("panier");
+    return panier ? JSON.parse(panier) : [];
+}
+
+// Sauvegarder le panier dans localStorage
+function savePanier(panier) {
+    localStorage.setItem("panier", JSON.stringify(panier));
+}
+
+// Mettre à jour le badge (nombre total d’articles)
+function updateBadge() {
+    let panier = getPanier();
+    let totalArticles = panier.reduce((sum, item) => sum + item.quantite, 0);
+    const badge = document.querySelector(".badge");
+    if (badge) badge.textContent = totalArticles;
+}
+
+// =========================
+// 🛒 AJOUT AU PANIER
+// =========================
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    // Sélectionner le bouton Ajouter au panier
+    const btnAjouter = document.querySelector(".btn-ajouter");
+
+    if (btnAjouter) {
+        btnAjouter.addEventListener("click", () => {
+
+            // Récupérer les infos du produit
+            const nom = document.querySelector("h1").textContent.trim();
+            const prix = parseFloat(document.querySelector(".prix").textContent.replace(" dt", "").replace(",", "."));
+            const quantite = parseInt(document.getElementById("quantite").value);
+            const image = document.querySelector(".produit-image img").src;
+
+            // Récupérer panier existant
+            let panier = getPanier();
+
+            // Vérifier si le produit existe déjà
+            let produitExiste = panier.find(p => p.nom === nom);
+
+            if (produitExiste) {
+                // Ajouter à la quantité existante
+                produitExiste.quantite += quantite;
+            } else {
+                // Ajouter nouveau produit
+                panier.push({
+                    nom: nom,
+                    prix: prix,
+                    quantite: quantite,
+                    image: image
+                });
+            }
+
+            // Sauvegarder panier et mettre à jour badge
+            savePanier(panier);
+            updateBadge();
+
+            // Message confirmation
+            alert("Produit ajouté au panier !");
+        });
+    }
+
+    // Mettre à jour badge au chargement
+    updateBadge();
+});
+</script>
+</body>
+</html>

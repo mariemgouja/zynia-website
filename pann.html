@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zynia - Panier</title>
+    <style>
+        /* RESET SIMPLE */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Helvetica Neue", Arial, sans-serif; }
+
+        /* --- NAVBAR HAUT --- */
+        .navbar {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 40px;
+        }
+
+        .left-side { display: flex; align-items: center; gap: 12px; }
+
+        .social-media {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .social-media img {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .logo {
+            font-size: 44px;
+            font-weight: 500;
+            text-align: center;
+            line-height: 1;
+        }
+        .logo span {
+            display: block;
+            font-size: 12px;
+            margin-top: 2px;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .right-side {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .connexion {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: #111;
+            font-size: 14px;
+        }
+        .user-icon {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+        }
+
+        .panier-link {
+            background: transparent;
+            border: 1px solid #e0e0e0;
+            padding: 8px 12px;
+            border-radius: 12px;
+            font-size: 14px;
+            text-decoration: none;
+            color: #111;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .badge {
+            background: #111;
+            color: #fff;
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 999px;
+            margin-left: 8px;
+        }
+
+        /* --- NAVBAR BAS (catégories) --- */
+        .navbar2 {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            padding: 12px 20px;
+            margin-top: 8px;
+            background: transparent;
+        }
+
+        .navbar2 .cat {
+            background: #fff;
+            border: 1px solid #e8e8e8;
+            border-radius: 14px;
+            padding: 10px 18px;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 13px;
+            text-decoration: none;
+            color: #111;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            transition: transform .12s ease, background .12s ease;
+        }
+
+        .navbar2 .cat:hover {
+            transform: translateY(-2px);
+            background: #f8f8f8;
+        }
+
+        .navbar2 {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            padding: 15px 0;
+            background-color: white;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+        }
+
+        .navbar2 .cat {
+            text-decoration: none;
+            color: black;
+            background-color: white;
+            padding: 8px 18px;
+            border-radius: 5px;
+            font-weight: bold;
+            border: 1px solid #ccc;
+            transition: 0.3s ease;
+        }
+
+        .navbar2 .cat:hover {
+            background-color: #f5f5f5;
+            border-color: #aaa;
+        }
+
+        .social-media img {
+            width: 32px;
+            height: 32px;
+        }
+
+        .user-icon {
+            width: 35px;
+            height: 35px;
+            margin-right: 5px;
+        }
+
+        .panier-link {
+            font-size: 16px;
+            padding: 8px 15px;
+        }
+
+        /* --- CONTENU PANIER --- */
+        .page-panier {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            min-height: 60vh;
+        }
+        
+        .titre-panier {
+            font-size: 32px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        /* Panier vide */
+        .panier-vide {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+        
+        .panier-vide p {
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+        
+        .btn-continuer {
+            display: inline-block;
+            background: #333;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .btn-continuer:hover {
+            background: #555;
+        }
+        
+        /* Panier avec produits */
+        .panier-container {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .liste-produits {
+            flex: 2;
+            min-width: 300px;
+        }
+        
+        .resume-panier {
+            flex: 1;
+            min-width: 300px;
+            background: #f9f9f9;
+            padding: 25px;
+            border-radius: 10px;
+            height: fit-content;
+        }
+        
+        .item-panier {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            gap: 20px;
+        }
+        
+        .item-panier img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        
+        .info-produit {
+            flex: 1;
+        }
+        
+        .info-produit h3 {
+            margin-bottom: 5px;
+            font-size: 18px;
+        }
+        
+        .info-produit .prix {
+            color: #333;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        .quantite-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .btn-quantite {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .btn-quantite:hover {
+            background: #f5f5f5;
+        }
+        
+        .quantite {
+            font-size: 16px;
+            min-width: 30px;
+            text-align: center;
+        }
+        
+        .supprimer {
+            background: none;
+            border: none;
+            color: #ff4444;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        
+        .supprimer:hover {
+            text-decoration: underline;
+        }
+        
+        .total-item {
+            font-weight: bold;
+            font-size: 18px;
+            margin-left: 20px;
+        }
+        
+        /* Résumé panier */
+        .resume-panier h3 {
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+        
+        .ligne-total {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .total-final {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        
+        /* BOUTON VIDER LA CORBEILLE */
+        .btn-vider-corbeille {
+            width: 100%;
+            background: #f8f8f8;
+            color: #ff4444;
+            border: 1px solid #ffcccc;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-vider-corbeille:hover {
+            background: #ffeeee;
+            border-color: #ff4444;
+        }
+        
+        .btn-vider-corbeille:active {
+            transform: scale(0.98);
+        }
+        
+        .btn-commander {
+            width: 100%;
+            background: #000;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        .btn-commander:hover {
+            background: #333;
+        }
+        
+        /* --- FOOTER --- */
+        .footer {
+            background-color: #f9f9f9;
+            padding: 50px 40px 20px;
+            margin-top: 60px;
+            border-top: 1px solid #eee;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-col h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #111;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            text-decoration: none;
+            color: #555;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .footer-col ul li a:hover {
+            color: #111;
+        }
+
+        .contact-info {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+        }
+
+        .footer-social img {
+            width: 20px;
+            height: 20px;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+        }
+
+        .footer-social img:hover {
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            color: #777;
+            font-size: 13px;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+            
+            .panier-container {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 800px) {
+            .logo { font-size: 34px; }
+            .navbar { padding: 12px 18px; }
+            .social-media img, .user-icon { width: 18px; height: 18px; }
+            .navbar2 { flex-wrap: wrap; gap: 10px; padding: 10px; }
+            .navbar2 .cat { padding: 8px 14px; font-size: 12px; }
+        }
+
+        @media (max-width: 600px) {
+            .footer {
+                padding: 40px 20px 20px;
+            }
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .item-panier {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="left-side">
+            <div class="social-media">
+                <a href="https://www.instagram.com/zynia.botanicals/"><img src="image/facebook.png" alt="Facebook"></a>
+                <a href="https://www.facebook.com/Zynia.Botanicals/mentions/"><img src="image/instagram.png" alt="Instagram"></a>
+            </div>
+        </div>
+        <div class="logo">Zynia <span>Botanical Cosmetics</span></div>
+        <div class="right-side">
+            <a href="connexion.html" class="connexion">
+                <img src="image/user.png" alt="User" class="user-icon">
+                <span>Connexion</span>
+            </a>
+            <a href="pann.html" class="panier-link">
+                Panier <span class="badge">0</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- NAVBAR CATEGORIES -->
+    <nav class="navbar2">
+        <a href="index.html" class="cat">TOUS LES PRODUITS</a>
+        <a href="visage.html" class="cat">VISAGE</a>
+        <a href="corps.html" class="cat">CORPS</a>
+        <a href="cheveux.html" class="cat">CHEVEUX</a>
+        <a href="solaire.html" class="cat">SOLAIRE</a>
+    </nav>
+
+    <!-- CONTENU PRINCIPAL PANIER -->
+    <div class="page-panier">
+        <h1 class="titre-panier">Votre Panier</h1>
+        <div id="panier-content">
+            <!-- Le panier sera chargé ici par JavaScript -->
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>Boutique</h3>
+                <ul>
+                    <li><a href="index.html">Tous les produits</a></li>
+                    <li><a href="visage.html">Visage</a></li>
+                    <li><a href="corps.html">Corps</a></li>
+                    <li><a href="cheveux.html">Cheveux</a></li>
+                    <li><a href="solaire.html">Solaire</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Nos Boutiques</h3>
+                <ul>
+                    <li><a href="#">LA MARSA</a></li>
+                    <li><a href="#">LE PASSAGE</a></li>
+                    <li><a href="#">SPAX</a></li>
+                    <li><a href="#">DUERBA</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Politique</h3>
+                <ul>
+                    <li><a href="#">Expédition et retours</a></li>
+                    <li><a href="#">Éthique de boutique</a></li>
+                    <li><a href="#">Moyens de paiement</a></li>
+                    <li><a href="#">Certifications</a></li>
+                    <li><a href="#">Mentions légales</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Service client</h3>
+                <p class="contact-info">
+                    Tél : +216 28 482 752<br>
+                    E-mail : contact@aeeptika-lab.com
+                </p>
+                <div class="footer-social">
+                    <a href="https://www.instagram.com/zynia.botanicals/"><img src="image/instagram.png" alt="Instagram"></a>
+                    <a href="https://www.facebook.com/Zynia.Botanicals/mentions/"><img src="image/facebook.png" alt="Facebook"></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 par Aseptika Lab</p>
+        </div>
+    </footer>
+
+   <script src="main.js"></script>
+</body>
+</html>

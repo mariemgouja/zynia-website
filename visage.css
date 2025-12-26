@@ -1,0 +1,156 @@
+/* === SECTION PRINCIPALE VISAGE === */
+.partie {
+    padding: 40px 20px;
+    text-align: center;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Grille des produits - 4 par ligne */
+.grid-produits {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 colonnes */
+    gap: 30px;
+    padding: 20px;
+    justify-items: center;
+}
+
+/* Carte produit */
+.produit {
+    position: relative;
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid #eee;
+    background: #fff;
+    transition: 0.3s;
+    width: 100%; /* Prend toute la largeur de la cellule */
+    max-width: 280px; /* Largeur max pour éviter que ce soit trop grand */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Effet hover */
+.produit:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    border-color: #ddd;
+}
+
+/* Conteneur d'image */
+.produit a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+/* Image produit */
+.produit img {
+    width: 180px;
+    height: 220px;
+    object-fit: contain;
+    margin-bottom: 15px;
+    border-radius: 8px;
+}
+
+/* Badge Pré-commande */
+.produit .badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #6e2b2f;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    z-index: 2;
+}
+
+/* Nom du produit */
+.produit h3 {
+    font-size: 16px;
+    margin: 10px 0;
+    color: #333;
+    text-align: center;
+    line-height: 1.4;
+    min-height: 45px; /* Hauteur fixe pour aligner */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+/* Prix */
+.produit .prix {
+    font-size: 18px;
+    font-weight: bold;
+    color: #2f7d32;
+    margin: 10px 0 15px;
+}
+
+/* Bouton panier */
+.produit .btn-panier {
+    margin-top: 10px;
+    background: #000;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+    width: 100%;
+    max-width: 200px;
+}
+
+/* Hover bouton */
+.produit .btn-panier:hover {
+    background: #333;
+    transform: scale(1.03);
+}
+
+/* Lien produit */
+.produit-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    width: 100%;
+}
+
+/* === RESPONSIVE === */
+
+
+
+
+    
+    .produit {
+        max-width: 300px;
+    }
+}
+
+
+    
+    .partie {
+        padding: 20px 10px;
+    }
+    
+    .produit {
+        max-width: 100%;
+        padding: 15px;
+    }
+    
+    .produit img {
+        width: 160px;
+        height: 200px;
+    }
+    
+    .produit h3 {
+        font-size: 15px;
+        min-height: 40px;
+    }
+}
+

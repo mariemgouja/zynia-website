@@ -1,0 +1,132 @@
+
+
+
+
+
+
+
+
+/* Style pour "Pré-commande" sur les images */
+.precommande {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background:brown;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    z-index: 1;
+}
+
+/* S'assurer que .produit a position relative pour le precommande */
+.produit {
+    position: relative;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Section des produits uniquement */
+.partie {
+    padding: 20px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+/* Grille des produits */
+.grid-produits {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    padding: 20px;
+}
+
+/* Carte produit */
+.produit {
+    position: relative;
+    border-radius: 15px;
+    padding: 20px;
+    border: 1px solid #eee;
+    background: #fff;
+    transition: 0.3s;
+}
+
+/* Effet hover */
+.produit:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+/* Image produit */
+.produit img {
+    width: 150px;
+    height: 250px;
+    object-fit: contain;
+}
+
+/* Badge Pré-commande */
+.badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #6e2b2f;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+/* Nom du produit */
+.produit h3 {
+    font-size: 20px;
+    margin: 10px 0;
+}
+
+/* Prix */
+.prix {
+    font-size: 20px;
+    font-weight: bold;
+    color: #2f7d32;
+}
+
+/* Bouton panier */
+.btn-panier {
+    margin-top: 10px;
+    background: black;
+    color: white;
+    border: none;
+    padding: 12px;
+    font-size: 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* Hover bouton */
+.btn-panier:hover {
+    background: #333;
+}
+/* Enlever le bleu et le soulignement des liens produit */
+.produit-link {
+    text-decoration: none;   /* enlève le soulignement */
+    color: inherit;          /* garde la couleur du texte normal */
+    display: block;          /* rend tout le produit cliquable */
+}
+
+/* Quand on passe la souris */
+.produit-link:hover {
+    text-decoration: none;   /* toujours aucun soulignement */
+    color: inherit;          /* pas de bleu au hover */
+}
